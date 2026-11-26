@@ -8,60 +8,83 @@ Sockets Links.
 3. Send message to the client and receive the message from the client using the Socket module in
  server .
 4. Send and receive the message using the send function in socket.
-## PROGRAM:
+## PROGRAM
+
 server:
+
 ```
+
 import socket
 
-server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-server.bind(("127.0.0.1", 8000))
-server.listen(1)
+s = socket.socket()
+s.bind(('localhost', 8000))
+s.listen(5)
 
-print("Server is waiting for a client...")
+print("Echo Server waiting for client...")
 
-connection, address = server.accept()
-print("Client connected:", address)
+c, addr = s.accept()
+print("Client connected:", addr)
 
 while True:
-    data = connection.recv(1024)
+    data = c.recv(1024).decode()
 
     if not data:
         break
 
-    message = data.decode()
-    print("Client:", message)
+    print("Received from client:", data)
 
-    connection.sendall(message.encode())
+    c.send(data.encode())
 
-connection.close()
-server.close()
-print("Server closed.")
+c.close()
+s.close()
+
+
 ```
+
 client:
+
+
 ```
+
 import socket
 
-client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
-client.connect(("127.0.0.1", 8000))
+s = socket.socket()
+s.connect(('localhost', 8000))
 
-print("Connected to the echo server.")
-print("Type exit to stop.")
+print("Connected to Echo Server")
 
 while True:
-    message = input("Client: ")
+    msg = input("Enter a message: ")
 
-    if message.lower() == "exit":
+    if msg.lower() == "exit":
         break
 
-    client.sendall(message.encode())
+    s.send(msg.encode())
 
-    reply = client.recv(1024).decode()
-    print("Server:", reply)
+    data = s.recv(1024).decode()
 
-client.close()
+    print("Echo from server:", data)
+
+s.close()
+
 ```
-## OUPUT:
-<img width="1912" height="1016" alt="Screenshot 2026-11-26 131951" src="https://github.com/user-attachments/assets/2e416236-6bfe-4c79-abf6-26c961c7e411" />
+
+
+
+## OUPUT
+
+
+server:
+
+<img width="488" height="227" alt="image" src="https://github.com/user-attachments/assets/be6b95da-8c8b-4ae5-95b6-c1288dcfc79b" />
+
+
+
+
+client:
+
+<img width="352" height="256" alt="image" src="https://github.com/user-attachments/assets/2306d2d3-1a66-45f7-a0da-8db9058588e1" />
+
 
 
 ## RESULT
